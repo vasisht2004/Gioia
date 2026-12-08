@@ -3,18 +3,14 @@ services:
   - type: web
     name: gioia-coding
     runtime: docker
-    plan: starter            # a persistent disk needs a paid instance
+    plan: free               # free plan: no disk, data resets on restart
     dockerfilePath: ./Dockerfile
     healthCheckPath: /healthz
     autoDeploy: true
-    disk:
-      name: data
-      mountPath: /data       # study, uploads, database
-      sizeGB: 5
     envVars:
-      - key: ANTHROPIC_API_KEY   # Claude for the coding agents; billed per use
+      - key: ANTHROPIC_API_KEY   # entered on Render's website, never in this file
         sync: false
       - key: GRQ_STUDY_NAME
         value: study
       - key: GRQ_MODEL
-        value: opus
+        value: sonnet            # cheaper than opus; change to opus later if you want
